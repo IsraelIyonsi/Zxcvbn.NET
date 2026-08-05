@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RootNamespace>Zxcvbn</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Zxcvbn</PackageId>
+    <Version>0.1.0</Version>
+    <Title>Zxcvbn</Title>
+    <Authors>Israel Iyonsi</Authors>
+    <Copyright>Copyright (c) 2026 Israel Iyonsi</Copyright>
+    <Description>Realistic password strength estimation for .NET: a faithful, modern port of the zxcvbn-ts (Dropbox zxcvbn) algorithm. Instead of composition rules (uppercase + digit + symbol), Zxcvbn scores what attackers actually try. It matches passwords against ranked frequency dictionaries (common passwords, English words, names, surnames, wikipedia, diceware, word sequences) including reversed and l33t-substituted variants, keyboard spatial walks (qwerty, azerty, qwertz, dvorak, keypads), repeats, sequences, recent-year regexes and dates in many formats, then runs the exact minimum-guess dynamic-programming search to produce a 0 to 4 score, guess counts, four crack-time scenarios with human-readable strings, the full match sequence and actionable feedback. Custom user inputs (username, email, app name) and custom dictionaries, l33t tables and keyboard graphs are supported. Thread-safe, zero external dependencies, aligned with NIST 800-63B guidance to check passwords against strength lists rather than composition rules.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/IsraelIyonsi/Zxcvbn.NET</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/IsraelIyonsi/Zxcvbn.NET</PackageProjectUrl>
+    <PackageTags>password;password-strength;zxcvbn;security;authentication;entropy;nist;strength-meter;passwords</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>See https://github.com/IsraelIyonsi/Zxcvbn.NET/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Zxcvbn.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\*.gz" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

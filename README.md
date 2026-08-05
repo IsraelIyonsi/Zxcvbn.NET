@@ -1,0 +1,213 @@
+# Zxcvbn
+
+Realistic password strength estimation for .NET. A faithful, modern port of
+[zxcvbn-ts](https://github.com/zxcvbn-ts/zxcvbn) (the maintained fork of Dropbox's
+[zxcvbn](https://github.com/dropbox/zxcvbn)).
+
+Composition rules (require an uppercase letter, a digit and a symbol) are security theater.
+They reject `correcthorsebatterystaple` and wave through `P@ssw0rd1`, which is exactly
+backwards. Zxcvbn scores what attackers actually try: it matches a password against ranked
+frequency dictionaries, keyboard walks, repeats, sequences, dates and years, including
+reversed and l33t-substituted spellings, then runs the exact minimum-guess search to produce
+a single 0 to 4 score with honest crack-time estimates.
+
+```csharp
+using Zxcvbn;
+
+Result result = Core.EvaluatePassword("Tr0ub4dour&3");
+
+Console.WriteLine(result.Score);                                   // 0..4
+Console.WriteLine(result.GuessesLog10);                            // ~11.6
+Console.WriteLine(result.CrackTimesDisplay.OfflineSlowHashing1e4PerSecond); // "centuries"
+Console.WriteLine(result.Feedback.Warning);                        // null for a strong password
+```
+
+## Why this package exists
+
+zxcvbn is the de facto standard for password strength estimation. The JavaScript packages
+alone see millions of downloads a week, and there are ports in Go, Java, Rust and Python. On
+.NET the picture is worse: `zxcvbn-core` has not shipped since February 2021 (after 3.8M
+downloads, so the demand is real), and `zxcvbn.net` is stuck at 0.0.16. Neither tracks the
+improvements in the maintained zxcvbn-ts line. This package is a clean port of zxcvbn-ts 4.x.
+
+[NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html) recommends checking new
+passwords against lists of common and compromised values rather than imposing composition
+rules. Zxcvbn is the strength half of that recommendation.
+
+## Install
+
+```
+dotnet add package Zxcvbn
+```
+
+The package is a few megabytes because the ranked dictionaries are the product: common
+passwords, English words, first names, surnames, wikipedia terms, a diceware list and word
+sequences, plus six keyboard adjacency graphs, all embedded and compressed. A future
+`Zxcvbn.Minimal` without the bundled dictionaries is on the roadmap.
+
+## Score meaning
+
+| Score | Meaning | Guesses | Guidance |
+| ----- | ------- | ------- | -------- |
+| 0 | Too guessable | < 1e3 | Risky. Reject. |
+| 1 | Very guessable | < 1e6 | Protects only against throttled online attacks. |
+| 2 | Somewhat guessable | < 1e8 | Protects against unthrottled online attacks. |
+| 3 | Safely unguessable | < 1e10 | Moderate protection against offline slow-hash attacks. |
+| 4 | Very unguessable | >= 1e10 | Strong protection against offline attacks. |
+
+Each result also carries crack-time estimates for four scenarios: online with throttling
+(100 guesses/hour), online without throttling (10/second), offline with a slow hash such as
+bcrypt or argon2 (1e4/second) and offline with a fast hash (1e10/second), both as raw seconds
+and as human-readable strings.
+
+## Reuse the analyzer
+
+`Core.EvaluatePassword` is a convenience wrapper over a shared default analyzer. To customise
+behavior, build a `ZxcvbnAnalyzer` once and reuse it. The analyzer is immutable and
+thread-safe, so a single instance can serve your whole application.
+
+```csharp
+using Zxcvbn;
+
+var options = new ZxcvbnOptions();
+options.AddDictionary("company", new[] { "acmecorp", "acme", "roadrunner" });
+
+var analyzer = new ZxcvbnAnalyzer(options);
+Result result = analyzer.Evaluate("acmecorp2024");
+```
+
+## User inputs
+
+Passwords built from data an attacker can guess about a specific user (their name, email,
+username or your application and company names) should be penalised heavily. Pass those values
+as `userInputs` and they are treated as a per-evaluation dictionary.
+
+```csharp
+using Zxcvbn;
+
+var analyzer = new ZxcvbnAnalyzer();
+
+string[] known = { "jane.doe@example.com", "jane", "doe", "acme" };
+Result result = analyzer.Evaluate("janedoe@acme", known);
+
+// The score drops sharply because the password is built entirely from known inputs.
+```
+
+## ASP.NET Core Identity integration
+
+The most common request is to gate registration on strength. Implement
+`IPasswordValidator<TUser>` and register it. This is the whole integration:
+
+```csharp
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
+using Zxcvbn;
+
+public sealed class ZxcvbnPasswordValidator<TUser> : IPasswordValidator<TUser>
+    where TUser : class
+{
+    private readonly ZxcvbnAnalyzer _analyzer = new();
+    private readonly int _minimumScore;
+
+    public ZxcvbnPasswordValidator(int minimumScore = 3) => _minimumScore = minimumScore;
+
+    public Task<IdentityResult> ValidateAsync(UserManager<TUser> manager, TUser user, string? password)
+    {
+        if (password is null)
+        {
+            return Task.FromResult(IdentityResult.Failed(new IdentityError
+            {
+                Code = "PasswordRequired",
+                Description = "A password is required.",
+            }));
+        }
+
+        // Feed known user data in so passwords built from it are penalised.
+        var userInputs = new List<string>();
+        string? userName = manager.GetUserNameAsync(user).GetAwaiter().GetResult();
+        if (!string.IsNullOrEmpty(userName))
+        {
+            userInputs.Add(userName);
+        }
+
+        Result result = _analyzer.Evaluate(password, userInputs);
+        if (result.Score >= _minimumScore)
+        {
+            return Task.FromResult(IdentityResult.Success);
+        }
+
+        string message = result.Feedback.Warning ?? "This password is too easy to guess.";
+        if (result.Feedback.Suggestions.Count > 0)
+        {
+            message += " " + string.Join(" ", result.Feedback.Suggestions);
+        }
+
+        return Task.FromResult(IdentityResult.Failed(new IdentityError
+        {
+            Code = "PasswordTooWeak",
+            Description = message,
+        }));
+    }
+}
+```
+
+Register it alongside the built-in validators:
+
+```csharp
+builder.Services.AddIdentityCore<ApplicationUser>()
+    .AddPasswordValidator<ZxcvbnPasswordValidator<ApplicationUser>>();
+```
+
+## Inspecting the details
+
+Every match that makes up the optimal cover is exposed on `Result.Sequence`, typed per
+pattern, so you can build a strength meter that explains itself.
+
+```csharp
+using Zxcvbn;
+
+Result result = Core.EvaluatePassword("qwerty12/12/2012");
+foreach (Match match in result.Sequence)
+{
+    string extra = match switch
+    {
+        DictionaryMatch d => $"word '{d.MatchedWord}' from {d.DictionaryName}",
+        SpatialMatch s => $"keyboard walk on {s.Graph}",
+        DateMatch date => $"date {date.Year}-{date.Month}-{date.Day}",
+        _ => match.Pattern,
+    };
+    Console.WriteLine($"{match.Token}: {extra}");
+}
+```
+
+## Notes and honesty
+
+- The bundled dictionaries are English and common-password oriented. Other languages will
+  score less accurately until language packs are added (roadmap).
+- Package size comes from the embedded dictionaries. They are the product.
+- Guess estimates are computed with the same formulas as zxcvbn-ts. In testing against
+  zxcvbn-ts 4.x over more than a thousand passwords, the score and the selected match sequence
+  match exactly, and `GuessesLog10` agrees to within IEEE double rounding (about 2e-15). Tiny
+  differences are possible where floating-point evaluation order differs.
+- The reference year used by the date and recent-year heuristics is pinned per release for
+  reproducible results.
+- This is a strength estimator, not a breach check. It does not tell you whether a specific
+  password has appeared in a data breach. Pair it with a Have I Been Pwned k-anonymity lookup
+  for that. A companion `Zxcvbn.Pwned` package is on the roadmap.
+
+## Roadmap
+
+- More language packs.
+- `Zxcvbn.Minimal` without the bundled dictionaries, for callers who supply their own.
+- `Zxcvbn.Pwned`, a Have I Been Pwned k-anonymity companion.
+
+## Credits
+
+The algorithm and the dictionaries are the work of the zxcvbn and zxcvbn-ts authors. The
+dictionaries are sourced from `@zxcvbn-ts/language-common` and `@zxcvbn-ts/language-en`, which
+are MIT licensed.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
