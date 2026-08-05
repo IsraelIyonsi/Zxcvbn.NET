@@ -23,7 +23,9 @@ internal static class EmbeddedData
     internal static IReadOnlyList<string> ReadWordList(string dictionaryName)
     {
         string text = ReadGzipText($"dict.{dictionaryName}.txt.gz");
-        return text.Split('\n');
+        // Split on both line endings so a resource re-gzipped on Windows cannot leave stray
+        // carriage returns on every word.
+        return text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
     }
 
     private static Stream OpenResource(string resourceSuffix)

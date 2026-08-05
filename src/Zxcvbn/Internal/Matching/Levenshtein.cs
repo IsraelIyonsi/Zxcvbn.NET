@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Zxcvbn.Internal.Matching;
 
@@ -10,7 +11,9 @@ internal static class Levenshtein
         IReadOnlyDictionary<string, int> rankedDictionary,
         int threshold)
     {
-        foreach (string entry in rankedDictionary.Keys)
+        // Walk entries in ascending rank order so the winner is deterministic regardless of the
+        // dictionary's iteration order (this affects only the opt-in Levenshtein path).
+        foreach (string entry in rankedDictionary.OrderBy(kv => kv.Value).Select(kv => kv.Key))
         {
             int usedThreshold = GetUsedThreshold(password, entry, threshold);
             if (Math.Abs(password.Length - entry.Length) > usedThreshold)

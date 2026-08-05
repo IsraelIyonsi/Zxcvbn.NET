@@ -1,5 +1,10 @@
 MIT License
 
+This package embeds ranked dictionaries and keyboard graphs derived from the
+zxcvbn-ts project and ports the zxcvbn algorithm originated by Dropbox. Those
+components are also MIT licensed; their copyright notices are reproduced in
+THIRD-PARTY-NOTICES.md, which is included in this package.
+
 Copyright (c) 2026 Israel Iyonsi
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

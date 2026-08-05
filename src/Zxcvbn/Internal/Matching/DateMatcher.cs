@@ -1,15 +1,25 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace Zxcvbn.Internal.Matching;
 
 internal sealed class DateMatcher
 {
+    // Digit classes are written as [0-9] rather than \d. In .NET, \d matches the entire
+    // Unicode Nd category (full-width, Arabic-Indic, Devanagari, and so on), but zxcvbn-ts's
+    // JavaScript \d is ASCII-only. Matching non-ASCII digits here would both diverge from the
+    // reference and feed non-ASCII digit runs into integer parsing.
     private static readonly Regex WithSeparator =
-        new(@"^(\d{1,4})([\s/\\_.-])(\d{1,2})\2(\d{1,4})$", RegexOptions.Compiled);
+        new(@"^([0-9]{1,4})([\s/\\_.-])([0-9]{1,2})\2([0-9]{1,4})$", RegexOptions.Compiled);
 
-    private static readonly Regex NoSeparator = new(@"^\d{4,8}$", RegexOptions.Compiled);
+    private static readonly Regex NoSeparator = new(@"^[0-9]{4,8}$", RegexOptions.Compiled);
+
+    // Defensive: the regexes above already guarantee ASCII digits, but parsing through this
+    // helper means a stray non-ASCII digit can never throw, only fail the match.
+    private static bool TryParseAsciiInt(string s, out int value) =>
+        int.TryParse(s, NumberStyles.None, CultureInfo.InvariantCulture, out value);
 
     private readonly struct Dmy
     {
@@ -52,12 +62,14 @@ internal sealed class DateMatcher
                     continue;
                 }
 
-                Dmy? dmy = MapIntegersToDayMonthYear(new[]
+                if (!TryParseAsciiInt(regexMatch.Groups[1].Value, out int p1)
+                    || !TryParseAsciiInt(regexMatch.Groups[3].Value, out int p3)
+                    || !TryParseAsciiInt(regexMatch.Groups[4].Value, out int p4))
                 {
-                    int.Parse(regexMatch.Groups[1].Value),
-                    int.Parse(regexMatch.Groups[3].Value),
-                    int.Parse(regexMatch.Groups[4].Value),
-                });
+                    continue;
+                }
+
+                Dmy? dmy = MapIntegersToDayMonthYear(new[] { p1, p3, p4 });
                 if (dmy is { } value)
                 {
                     matches.Add(new DateMatch
@@ -100,12 +112,14 @@ internal sealed class DateMatcher
                 {
                     int k = split[0];
                     int l = split[1];
-                    Dmy? dmy = MapIntegersToDayMonthYear(new[]
+                    if (!TryParseAsciiInt(token.Substring(0, k), out int a)
+                        || !TryParseAsciiInt(token.Substring(k, l - k), out int b)
+                        || !TryParseAsciiInt(token.Substring(l), out int c))
                     {
-                        int.Parse(token.Substring(0, k)),
-                        int.Parse(token.Substring(k, l - k)),
-                        int.Parse(token.Substring(l)),
-                    });
+                        continue;
+                    }
+
+                    Dmy? dmy = MapIntegersToDayMonthYear(new[] { a, b, c });
                     if (dmy is { } value)
                     {
                         candidates.Add(value);

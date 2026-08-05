@@ -21,9 +21,15 @@ public sealed class FuzzTests
         }
     }
 
+    // The two lone-surrogate cases are separate [Fact]s: as [InlineData] both render to the
+    // same replacement character in the xUnit test id and collapse into a single test.
+    [Fact]
+    public void LoneHighSurrogate_DoesNotThrow() => Assert.InRange(Analyzer.Evaluate("\uD800").Score, 0, 4);
+
+    [Fact]
+    public void LoneLowSurrogate_DoesNotThrow() => Assert.InRange(Analyzer.Evaluate("\uDC00").Score, 0, 4);
+
     [Theory]
-    [InlineData("\uD800")]                 // lone high surrogate
-    [InlineData("\uDC00")]                 // lone low surrogate
     [InlineData("\uD800\uD800")]           // two high surrogates
     [InlineData("\0\0\0")]                 // null chars
     [InlineData("😀😀😀😀")]                // emoji (surrogate pairs)

@@ -14,8 +14,12 @@ internal static class Constants
     internal const int MinYearSpace = 21;
 
     // Pinned reference year for deterministic, reproducible scoring. zxcvbn-ts reads the
-    // current calendar year at load time; this port pins it per release so that golden
-    // fixtures stay stable. Bump this on each release.
+    // current calendar year at load time; this port pins it per release so that golden fixtures
+    // stay stable and parity is exactly reproducible.
+    //
+    // ANNUAL RELEASE STEP: bump this to the current year and regenerate the oracle fixtures.
+    // ReferenceYearPinTests.PinIsNotStale fails once (current year - ReferenceYear) exceeds 1,
+    // so the pin cannot silently rot into under-scoring year-bearing passwords.
     internal const int ReferenceYear = 2026;
 
     // \xbf-\xdf covers almost all accented uppercase letters (for example A-umlaut).

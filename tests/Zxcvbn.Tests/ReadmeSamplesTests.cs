@@ -13,9 +13,11 @@ public sealed class ReadmeSamplesTests
     public void OneLiner()
     {
         Result result = Core.EvaluatePassword("Tr0ub4dour&3");
-        Assert.InRange(result.Score, 0, 4);
+        Assert.Equal(4, result.Score);
         Assert.True(result.GuessesLog10 > 0);
-        Assert.False(string.IsNullOrEmpty(result.CrackTimesDisplay.OfflineSlowHashing1e4PerSecond));
+        // Assert the exact human-readable crack-time strings the README documents.
+        Assert.Equal("1 year", result.CrackTimesDisplay.OfflineSlowHashing1e4PerSecond);
+        Assert.Equal("centuries", result.CrackTimesDisplay.OnlineThrottling100PerHour);
     }
 
     [Fact]
@@ -35,11 +37,12 @@ public sealed class ReadmeSamplesTests
     {
         var analyzer = new ZxcvbnAnalyzer();
 
-        string[] known = { "jane.doe@example.com", "jane", "doe", "acme" };
-        Result withKnown = analyzer.Evaluate("janedoe@acme", known);
-        Result withoutKnown = analyzer.Evaluate("janedoe@acme");
+        // "Acme2024" scores 2 on its own, but only 1 once "Acme" is a known input.
+        Result withoutContext = analyzer.Evaluate("Acme2024");
+        Result withContext = analyzer.Evaluate("Acme2024", new[] { "Acme" });
 
-        Assert.True(withKnown.Guesses <= withoutKnown.Guesses);
+        Assert.Equal(2, withoutContext.Score);
+        Assert.Equal(1, withContext.Score);
     }
 
     [Fact]

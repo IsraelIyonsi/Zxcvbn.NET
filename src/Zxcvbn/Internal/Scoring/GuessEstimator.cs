@@ -82,9 +82,13 @@ internal static class GuessEstimator
     {
         if (match.RegexName == "recentYear")
         {
-            return Math.Max(
-                Math.Abs(int.Parse(match.Token) - Constants.ReferenceYear),
-                Constants.MinYearSpace);
+            // The recentYear regex is ASCII-digit-only, so this always parses; the guard is
+            // defensive so a future regex change can never throw here.
+            int year = int.TryParse(
+                match.Token, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int parsed)
+                ? parsed
+                : Constants.ReferenceYear;
+            return Math.Max(Math.Abs(year - Constants.ReferenceYear), Constants.MinYearSpace);
         }
 
         return 0;
@@ -98,8 +102,9 @@ internal static class GuessEstimator
         {
             baseGuesses = 4;
         }
-        else if (char.IsDigit(firstChr))
+        else if (firstChr is >= '0' and <= '9')
         {
+            // ASCII digits only, matching zxcvbn-ts's /\d/ (which is ASCII in JavaScript).
             baseGuesses = 10;
         }
         else

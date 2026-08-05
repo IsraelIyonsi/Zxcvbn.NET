@@ -25,6 +25,14 @@ internal sealed class RankedDictionary
         int maxWordSize = 0;
         foreach (string word in orderedList)
         {
+            // Skip null/empty entries (a trailing-newline empty token, or a null in a
+            // caller-supplied custom list). An empty word would otherwise match everywhere and
+            // dereferencing a null would throw.
+            if (string.IsNullOrEmpty(word))
+            {
+                continue;
+            }
+
             ranks[word] = counter;
             counter += 1;
             if (word.Length > maxWordSize)

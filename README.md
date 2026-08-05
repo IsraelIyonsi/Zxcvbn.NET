@@ -16,9 +16,10 @@ using Zxcvbn;
 
 Result result = Core.EvaluatePassword("Tr0ub4dour&3");
 
-Console.WriteLine(result.Score);                                   // 0..4
+Console.WriteLine(result.Score);                                   // 4
 Console.WriteLine(result.GuessesLog10);                            // ~11.6
-Console.WriteLine(result.CrackTimesDisplay.OfflineSlowHashing1e4PerSecond); // "centuries"
+Console.WriteLine(result.CrackTimesDisplay.OfflineSlowHashing1e4PerSecond); // "1 year"
+Console.WriteLine(result.CrackTimesDisplay.OnlineThrottling100PerHour);     // "centuries"
 Console.WriteLine(result.Feedback.Warning);                        // null for a strong password
 ```
 
@@ -55,6 +56,10 @@ sequences, plus six keyboard adjacency graphs, all embedded and compressed. A fu
 | 3 | Safely unguessable | < 1e10 | Moderate protection against offline slow-hash attacks. |
 | 4 | Very unguessable | >= 1e10 | Strong protection against offline attacks. |
 
+The thresholds carry a small delta, exactly as zxcvbn does: the boundaries are `1e3 + 5`,
+`1e6 + 5`, `1e8 + 5` and `1e10 + 5` guesses, so a password sitting precisely on a power-of-ten
+lands in the lower score.
+
 Each result also carries crack-time estimates for four scenarios: online with throttling
 (100 guesses/hour), online without throttling (10/second), offline with a slow hash such as
 bcrypt or argon2 (1e4/second) and offline with a fast hash (1e10/second), both as raw seconds
@@ -87,10 +92,9 @@ using Zxcvbn;
 
 var analyzer = new ZxcvbnAnalyzer();
 
-string[] known = { "jane.doe@example.com", "jane", "doe", "acme" };
-Result result = analyzer.Evaluate("janedoe@acme", known);
-
-// The score drops sharply because the password is built entirely from known inputs.
+// "Acme2024" scores 2 on its own, but only 1 once "Acme" is a known input.
+Result withoutContext = analyzer.Evaluate("Acme2024");
+Result withContext = analyzer.Evaluate("Acme2024", new[] { "Acme" });
 ```
 
 ## ASP.NET Core Identity integration
@@ -186,12 +190,20 @@ foreach (Match match in result.Sequence)
 - The bundled dictionaries are English and common-password oriented. Other languages will
   score less accurately until language packs are added (roadmap).
 - Package size comes from the embedded dictionaries. They are the product.
-- Guess estimates are computed with the same formulas as zxcvbn-ts. In testing against
-  zxcvbn-ts 4.x over more than a thousand passwords, the score and the selected match sequence
-  match exactly, and `GuessesLog10` agrees to within IEEE double rounding (about 2e-15). Tiny
-  differences are possible where floating-point evaluation order differs.
-- The reference year used by the date and recent-year heuristics is pinned per release for
-  reproducible results.
+- Guess estimates are computed with the same formulas as zxcvbn-ts. This release has exact
+  parity with zxcvbn-ts 4.1.2 as of reference year 2026: across an adversarial differential of
+  more than twelve thousand passwords, the score and the selected match sequence match exactly,
+  and `GuessesLog10` agrees to within IEEE double rounding (about 2e-15). Tiny differences are
+  possible where floating-point evaluation order differs.
+- The reference year used by the date and recent-year heuristics is pinned per release
+  (currently 2026) for reproducible results, whereas live zxcvbn-ts reads the current calendar
+  year. They stay identical within the release year and drift by at most a year or two for
+  year-bearing passwords after that. Each annual release bumps the pinned year and regenerates
+  the fixtures; a build guard fails the tests if the pin ever falls more than a year behind.
+- Evaluation is fast for typical passwords (a few milliseconds), but a maximally adversarial
+  input at the length cap can take up to about a second (still far faster than zxcvbn-ts).
+  For attacker-controlled input, run `Evaluate` off the request thread; the 256-character cap
+  bounds the worst case. A configurable work ceiling is on the roadmap.
 - This is a strength estimator, not a breach check. It does not tell you whether a specific
   password has appeared in a data breach. Pair it with a Have I Been Pwned k-anonymity lookup
   for that. A companion `Zxcvbn.Pwned` package is on the roadmap.
@@ -205,9 +217,12 @@ foreach (Match match in result.Sequence)
 ## Credits
 
 The algorithm and the dictionaries are the work of the zxcvbn and zxcvbn-ts authors. The
-dictionaries are sourced from `@zxcvbn-ts/language-common` and `@zxcvbn-ts/language-en`, which
-are MIT licensed.
+algorithm was ported from `@zxcvbn-ts/core`; the dictionaries are sourced from
+`@zxcvbn-ts/language-common` and `@zxcvbn-ts/language-en`, and the original algorithm is
+Dropbox's `zxcvbn`. All are MIT licensed. Their full copyright notices are reproduced in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), which ships inside the NuGet package.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). This package also bundles MIT-licensed third-party data; see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

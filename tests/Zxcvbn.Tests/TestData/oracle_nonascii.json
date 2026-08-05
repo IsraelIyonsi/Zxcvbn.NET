@@ -1,0 +1,308 @@
+{
+ "main": [
+  {
+   "password": "２０２４",
+   "score": 1,
+   "guesses": 10001,
+   "guessesLog10": 4.000043427276863,
+   "sequence": [
+    {
+     "pattern": "bruteforce",
+     "i": 0,
+     "j": 3,
+     "token": "２０２４"
+    }
+   ],
+   "feedback": {
+    "warning": null,
+    "suggestions": [
+     "Add more words that are less common."
+    ]
+   }
+  },
+  {
+   "password": "٢٠٢٤",
+   "score": 1,
+   "guesses": 10001,
+   "guessesLog10": 4.000043427276863,
+   "sequence": [
+    {
+     "pattern": "bruteforce",
+     "i": 0,
+     "j": 3,
+     "token": "٢٠٢٤"
+    }
+   ],
+   "feedback": {
+    "warning": null,
+    "suggestions": [
+     "Add more words that are less common."
+    ]
+   }
+  },
+  {
+   "password": "۱۲۳۴",
+   "score": 0,
+   "guesses": 105,
+   "guessesLog10": 2.021189299069938,
+   "sequence": [
+    {
+     "pattern": "sequence",
+     "i": 0,
+     "j": 3,
+     "token": "۱۲۳۴"
+    }
+   ],
+   "feedback": {
+    "warning": "Common character sequences like \"abc\" are easy to guess.",
+    "suggestions": [
+     "Add more words that are less common.",
+     "Avoid common character sequences."
+    ]
+   }
+  },
+  {
+   "password": "१२३४",
+   "score": 0,
+   "guesses": 105,
+   "guessesLog10": 2.021189299069938,
+   "sequence": [
+    {
+     "pattern": "sequence",
+     "i": 0,
+     "j": 3,
+     "token": "१२३४"
+    }
+   ],
+   "feedback": {
+    "warning": "Common character sequences like \"abc\" are easy to guess.",
+    "suggestions": [
+     "Add more words that are less common.",
+     "Avoid common character sequences."
+    ]
+   }
+  },
+  {
+   "password": "১২৩৪",
+   "score": 0,
+   "guesses": 105,
+   "guessesLog10": 2.021189299069938,
+   "sequence": [
+    {
+     "pattern": "sequence",
+     "i": 0,
+     "j": 3,
+     "token": "১২৩৪"
+    }
+   ],
+   "feedback": {
+    "warning": "Common character sequences like \"abc\" are easy to guess.",
+    "suggestions": [
+     "Add more words that are less common.",
+     "Avoid common character sequences."
+    ]
+   }
+  },
+  {
+   "password": "๑๒๓๔",
+   "score": 0,
+   "guesses": 105,
+   "guessesLog10": 2.021189299069938,
+   "sequence": [
+    {
+     "pattern": "sequence",
+     "i": 0,
+     "j": 3,
+     "token": "๑๒๓๔"
+    }
+   ],
+   "feedback": {
+    "warning": "Common character sequences like \"abc\" are easy to guess.",
+    "suggestions": [
+     "Add more words that are less common.",
+     "Avoid common character sequences."
+    ]
+   }
+  },
+  {
+   "password": "߁߂߃߄",
+   "score": 0,
+   "guesses": 105,
+   "guessesLog10": 2.021189299069938,
+   "sequence": [
+    {
+     "pattern": "sequence",
+     "i": 0,
+     "j": 3,
+     "token": "߁߂߃߄"
+    }
+   ],
+   "feedback": {
+    "warning": "Common character sequences like \"abc\" are easy to guess.",
+    "suggestions": [
+     "Add more words that are less common.",
+     "Avoid common character sequences."
+    ]
+   }
+  },
+  {
+   "password": "hunter２０２４",
+   "score": 2,
+   "guesses": 1010000,
+   "guessesLog10": 6.004321373782642,
+   "sequence": [
+    {
+     "pattern": "dictionary",
+     "i": 0,
+     "j": 5,
+     "token": "hunter"
+    },
+    {
+     "pattern": "bruteforce",
+     "i": 6,
+     "j": 9,
+     "token": "２０２４"
+    }
+   ],
+   "feedback": {
+    "warning": "This is similar to a commonly used password.",
+    "suggestions": [
+     "Add more words that are less common."
+    ]
+   }
+  },
+  {
+   "password": "１２/３４/１９９９",
+   "score": 3,
+   "guesses": 1000010000,
+   "guessesLog10": 9.000004342923104,
+   "sequence": [
+    {
+     "pattern": "bruteforce",
+     "i": 0,
+     "j": 6,
+     "token": "１２/３４/１"
+    },
+    {
+     "pattern": "repeat",
+     "i": 7,
+     "j": 9,
+     "token": "９９９"
+    }
+   ],
+   "feedback": {
+    "warning": null,
+    "suggestions": []
+   }
+  },
+  {
+   "password": "ｑｗｅｒｔｙ",
+   "score": 1,
+   "guesses": 1000001,
+   "guessesLog10": 6.000000434294264,
+   "sequence": [
+    {
+     "pattern": "bruteforce",
+     "i": 0,
+     "j": 5,
+     "token": "ｑｗｅｒｔｙ"
+    }
+   ],
+   "feedback": {
+    "warning": null,
+    "suggestions": [
+     "Add more words that are less common."
+    ]
+   }
+  },
+  {
+   "password": "p４ssw０rd",
+   "score": 2,
+   "guesses": 100000001,
+   "guessesLog10": 8.000000004342944,
+   "sequence": [
+    {
+     "pattern": "bruteforce",
+     "i": 0,
+     "j": 7,
+     "token": "p４ssw０rd"
+    }
+   ],
+   "feedback": {
+    "warning": null,
+    "suggestions": [
+     "Add more words that are less common."
+    ]
+   }
+  },
+  {
+   "password": "２０２４2024",
+   "score": 2,
+   "guesses": 1010000,
+   "guessesLog10": 6.004321373782642,
+   "sequence": [
+    {
+     "pattern": "bruteforce",
+     "i": 0,
+     "j": 3,
+     "token": "２０２４"
+    },
+    {
+     "pattern": "regex",
+     "i": 4,
+     "j": 7,
+     "token": "2024"
+    }
+   ],
+   "feedback": {
+    "warning": null,
+    "suggestions": [
+     "Add more words that are less common."
+    ]
+   }
+  },
+  {
+   "password": "１１１１",
+   "score": 0,
+   "guesses": 49,
+   "guessesLog10": 1.6901960800285134,
+   "sequence": [
+    {
+     "pattern": "repeat",
+     "i": 0,
+     "j": 3,
+     "token": "１１１１"
+    }
+   ],
+   "feedback": {
+    "warning": "Repeated characters like \"aaa\" are easy to guess.",
+    "suggestions": [
+     "Add more words that are less common.",
+     "Avoid repeated words and characters."
+    ]
+   }
+  },
+  {
+   "password": "۹۸۷۶",
+   "score": 0,
+   "guesses": 209,
+   "guessesLog10": 2.320146286111054,
+   "sequence": [
+    {
+     "pattern": "sequence",
+     "i": 0,
+     "j": 3,
+     "token": "۹۸۷۶"
+    }
+   ],
+   "feedback": {
+    "warning": "Common character sequences like \"abc\" are easy to guess.",
+    "suggestions": [
+     "Add more words that are less common.",
+     "Avoid common character sequences."
+    ]
+   }
+  }
+ ],
+ "userInputs": []
+}

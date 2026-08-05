@@ -33,13 +33,16 @@ internal sealed class L33tMatcher
                 _inner.Match(subbedPassword.Password, userInputs, useLevenshtein: subbedPassword.IsFullSubstitution);
             foreach (DictionaryMatch match in matchedDictionary)
             {
-                if (!hasFullMatch)
-                {
-                    hasFullMatch = match.I == 0 && match.J == password.Length - 1;
-                }
-
                 Extras extras = GetExtras(subbedPassword, match.I, match.J);
                 string token = password.Substring(extras.I, extras.J - extras.I + 1);
+
+                if (!hasFullMatch)
+                {
+                    // Compare in original-password coordinates (extras), not subbed coordinates,
+                    // so the full-match short-circuit also fires for length-changing subs.
+                    hasFullMatch = extras.I == 0 && extras.J == password.Length - 1;
+                }
+
                 var newMatch = new DictionaryMatch
                 {
                     I = extras.I,

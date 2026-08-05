@@ -40,12 +40,15 @@ public static class OracleFixtures
 {
     private static readonly OracleData Data = Load("oracle.json");
     private static readonly OracleData LargeData = Load("oracle_large.json");
+    private static readonly OracleData NonAsciiData = Load("oracle_nonascii.json");
 
     public static IReadOnlyList<OracleCase> Main => Data.Main;
 
     public static IReadOnlyList<OracleCase> UserInputs => Data.UserInputs;
 
     public static IReadOnlyList<OracleCase> Large => LargeData.Main;
+
+    public static IReadOnlyList<OracleCase> NonAscii => NonAsciiData.Main;
 
     private static OracleData Load(string fileName)
     {
