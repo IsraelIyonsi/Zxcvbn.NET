@@ -190,11 +190,19 @@ foreach (Match match in result.Sequence)
 - The bundled dictionaries are English and common-password oriented. Other languages will
   score less accurately until language packs are added (roadmap).
 - Package size comes from the embedded dictionaries. They are the product.
-- Guess estimates are computed with the same formulas as zxcvbn-ts. This release has exact
-  parity with zxcvbn-ts 4.1.2 as of reference year 2026: across an adversarial differential of
-  more than twelve thousand passwords, the score and the selected match sequence match exactly,
-  and `GuessesLog10` agrees to within IEEE double rounding (about 2e-15). Tiny differences are
-  possible where floating-point evaluation order differs.
+- Guess estimates are computed with the same formulas as zxcvbn-ts. For ASCII and common
+  Unicode this release has exact parity with zxcvbn-ts 4.1.2 as of reference year 2026: the
+  score and the selected match sequence match exactly, and `GuessesLog10` agrees to within IEEE
+  double rounding (about 2e-15). This is validated by a development-time differential of over
+  twelve thousand passwords against the reference, of which 1,508 are committed as fixtures.
+  Tiny `GuessesLog10` differences are possible where floating-point evaluation order differs.
+- The one exception to that parity is characters whose Unicode case-fold changes string length:
+  `İ` (U+0130), the `ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ` ligatures, `ŉ` (U+0149) and `ẞ` (U+1E9E). .NET's invariant
+  case-fold keeps these length 1, while JavaScript expands them, which corrupts zxcvbn-ts's own
+  internal dictionary index mapping. On the handful of contrived inputs that combine such a
+  character with dictionary words the two implementations diverge, and the port may rate
+  marginally stronger because it does not reproduce that reference behavior. Realistic
+  single-character cases score at parity or more conservatively.
 - The reference year used by the date and recent-year heuristics is pinned per release
   (currently 2026) for reproducible results, whereas live zxcvbn-ts reads the current calendar
   year. They stay identical within the release year and drift by at most a year or two for
