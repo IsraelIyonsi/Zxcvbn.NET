@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.3.0
+
+### Added
+
+- Portuguese (pt-BR) and Spanish language support, selectable via the new `ZxcvbnOptions.Language`
+  property (`ZxcvbnLanguage.English` (default), `PortugueseBrazil`, `Spanish`). Selecting a
+  language localizes the feedback warnings, suggestions and crack-time strings **and** swaps in
+  that language's ranked dictionaries (common words, first/last names, Wikipedia terms and the
+  calendar/number word lists). The language-independent common password and diceware lists are
+  always included. English is the default and is unchanged. Requested by @gumbarros (#1).
+- The localized dictionaries and the per-language parity oracle fixtures are generated from the
+  pinned upstream `@zxcvbn-ts/language-pt-br` and `@zxcvbn-ts/language-es-es` packs by a committed
+  tool (`tools/langdata`); the Portuguese and Spanish results are verified byte-for-byte against
+  the zxcvbn-ts reference implementation (`LanguageParityTests`).
+
+### Notes
+
+- Spanish feedback is full Spanish; its name/word lists are sourced from European Spanish (es-ES)
+  data, as there is no Mexico-specific (es-MX) list upstream.
+
 ## 0.2.0
 
 ### Added

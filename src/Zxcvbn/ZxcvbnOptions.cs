@@ -25,6 +25,15 @@ public sealed class ZxcvbnOptions
     public bool IncludeDefaultDictionaries { get; set; } = true;
 
     /// <summary>
+    /// The language for feedback messages and the built-in default dictionaries. Defaults to
+    /// <see cref="ZxcvbnLanguage.English"/>. Selecting another language swaps both the
+    /// <see cref="Feedback"/> strings and the ranked default dictionaries for that language; the
+    /// language-independent common password and diceware lists are always included. Custom
+    /// dictionaries added with <see cref="AddDictionary"/> are unaffected.
+    /// </summary>
+    public ZxcvbnLanguage Language { get; set; } = ZxcvbnLanguage.English;
+
+    /// <summary>
     /// Maximum password length considered. Longer passwords are truncated before analysis, as
     /// in zxcvbn. Defaults to 256.
     /// </summary>
@@ -79,7 +88,7 @@ public sealed class ZxcvbnOptions
         var dictionaries = new List<RankedDictionary>();
         if (IncludeDefaultDictionaries)
         {
-            dictionaries.AddRange(DefaultData.Dictionaries);
+            dictionaries.AddRange(DefaultData.DictionariesFor(Language));
         }
 
         foreach ((string name, IReadOnlyList<string> words) in _customDictionaries)
@@ -92,6 +101,7 @@ public sealed class ZxcvbnOptions
         return new ZxcvbnConfig
         {
             Dictionaries = dictionaries,
+            Translations = TranslationSets.For(Language),
             TrieRoot = TrieNode.FromL33tTable(l33tTable),
             Graphs = _graphs ?? DefaultData.Graphs,
             UseLevenshteinDistance = UseLevenshteinDistance,

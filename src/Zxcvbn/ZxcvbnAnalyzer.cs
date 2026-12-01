@@ -56,8 +56,8 @@ public sealed class ZxcvbnAnalyzer
         UserInputsOptions? userInputsOptions = userInputs is null ? null : UserInputsOptions.Build(userInputs);
         IReadOnlyList<Match> matches = _omni.Match(reducedPassword, userInputsOptions);
         MostGuessableResult analysis = MostGuessable.Analyze(_config, reducedPassword, matches);
-        TimeEstimator.Estimate attack = TimeEstimator.EstimateAttackTimes(analysis.Guesses);
-        Feedback feedback = FeedbackGenerator.GetFeedback(attack.Score, analysis.Sequence);
+        TimeEstimator.Estimate attack = TimeEstimator.EstimateAttackTimes(analysis.Guesses, _config.Translations);
+        Feedback feedback = FeedbackGenerator.GetFeedback(attack.Score, analysis.Sequence, _config.Translations);
 
         long elapsedMs = (long)((Stopwatch.GetTimestamp() - start) * 1000.0 / Stopwatch.Frequency);
 

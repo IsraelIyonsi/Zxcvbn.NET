@@ -1,0 +1,917 @@
+{
+  "main": [
+    {
+      "password": "aaa",
+      "score": 0,
+      "guesses": 37,
+      "guessesLog10": 1.5682017240669948,
+      "sequence": [
+        {
+          "pattern": "repeat",
+          "i": 0,
+          "j": 2,
+          "token": "aaa"
+        }
+      ],
+      "feedback": {
+        "warning": "Caracteres repetidos como \"aaa\" son fáciles de adivinar",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evitas palabras y letras repetidas."
+        ]
+      }
+    },
+    {
+      "password": "aaaaaaa",
+      "score": 0,
+      "guesses": 85,
+      "guessesLog10": 1.9294189257142926,
+      "sequence": [
+        {
+          "pattern": "repeat",
+          "i": 0,
+          "j": 6,
+          "token": "aaaaaaa"
+        }
+      ],
+      "feedback": {
+        "warning": "Caracteres repetidos como \"aaa\" son fáciles de adivinar",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evitas palabras y letras repetidas."
+        ]
+      }
+    },
+    {
+      "password": "abcabcabc",
+      "score": 0,
+      "guesses": 40,
+      "guessesLog10": 1.6020599913279623,
+      "sequence": [
+        {
+          "pattern": "repeat",
+          "i": 0,
+          "j": 8,
+          "token": "abcabcabc"
+        }
+      ],
+      "feedback": {
+        "warning": "Patrones repetidos como \"abcabcabc\" son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evitas palabras y letras repetidas."
+        ]
+      }
+    },
+    {
+      "password": "abcdef",
+      "score": 0,
+      "guesses": 25,
+      "guessesLog10": 1.3979400086720375,
+      "sequence": [
+        {
+          "pattern": "sequence",
+          "i": 0,
+          "j": 5,
+          "token": "abcdef"
+        }
+      ],
+      "feedback": {
+        "warning": "Patrones comunes como \"abc\" son fáciles de adivinar",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evita secuencias de letras comunes."
+        ]
+      }
+    },
+    {
+      "password": "123456",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "123456"
+        }
+      ],
+      "feedback": {
+        "warning": "Es de las contraseñas más usadas.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "1234567890",
+      "score": 0,
+      "guesses": 26,
+      "guessesLog10": 1.414973347970818,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 9,
+          "token": "1234567890"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada con mucha frecuencia.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "qwerty",
+      "score": 0,
+      "guesses": 5,
+      "guessesLog10": 0.6989700043360187,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "qwerty"
+        }
+      ],
+      "feedback": {
+        "warning": "Es de las contraseñas más usadas.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "asdfghjkl",
+      "score": 0,
+      "guesses": 290,
+      "guessesLog10": 2.4623979978989556,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 8,
+          "token": "asdfghjkl"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada comúnmente.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "zxcvbn",
+      "score": 0,
+      "guesses": 66,
+      "guessesLog10": 1.8195439355418683,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "zxcvbn"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada con mucha frecuencia.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "password",
+      "score": 0,
+      "guesses": 3,
+      "guessesLog10": 0.4771212547196623,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 7,
+          "token": "password"
+        }
+      ],
+      "feedback": {
+        "warning": "Es de las contraseñas más usadas.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "p@ssw0rd",
+      "score": 0,
+      "guesses": 9,
+      "guessesLog10": 0.9542425094393249,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 7,
+          "token": "p@ssw0rd"
+        }
+      ],
+      "feedback": {
+        "warning": "Es similar a una contraseña usada habitualmente.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evita sustituciones predecibles como \"@\" por \"a\"."
+        ]
+      }
+    },
+    {
+      "password": "Tr0ub4dour",
+      "score": 3,
+      "guesses": 10000000001,
+      "guessesLog10": 10.000000000043428,
+      "sequence": [
+        {
+          "pattern": "bruteforce",
+          "i": 0,
+          "j": 9,
+          "token": "Tr0ub4dour"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": []
+      }
+    },
+    {
+      "password": "letmein",
+      "score": 0,
+      "guesses": 17,
+      "guessesLog10": 1.2304489213782739,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 6,
+          "token": "letmein"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada con mucha frecuencia.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "monkey",
+      "score": 0,
+      "guesses": 16,
+      "guessesLog10": 1.2041199826559246,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "monkey"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada con mucha frecuencia.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "11111111",
+      "score": 0,
+      "guesses": 73,
+      "guessesLog10": 1.8633228601204557,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 7,
+          "token": "11111111"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada con mucha frecuencia.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "qazwsxedc",
+      "score": 0,
+      "guesses": 296,
+      "guessesLog10": 2.4712917110589383,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 8,
+          "token": "qazwsxedc"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada comúnmente.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "adgjmptw",
+      "score": 1,
+      "guesses": 1445,
+      "guessesLog10": 3.1598678470925665,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 7,
+          "token": "adgjmptw"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada comúnmente.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "112233",
+      "score": 0,
+      "guesses": 65,
+      "guessesLog10": 1.8129133566428552,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "112233"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada con mucha frecuencia.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "passw0rd",
+      "score": 0,
+      "guesses": 5,
+      "guessesLog10": 0.6989700043360187,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 7,
+          "token": "passw0rd"
+        }
+      ],
+      "feedback": {
+        "warning": "Es similar a una contraseña usada habitualmente.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evita sustituciones predecibles como \"@\" por \"a\"."
+        ]
+      }
+    },
+    {
+      "password": "baseball",
+      "score": 0,
+      "guesses": 13,
+      "guessesLog10": 1.1139433523068367,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 7,
+          "token": "baseball"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada con mucha frecuencia.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "contraseña",
+      "score": 1,
+      "guesses": 5652,
+      "guessesLog10": 3.752202153176521,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 9,
+          "token": "contraseña"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "antonio",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 6,
+          "token": "antonio"
+        }
+      ],
+      "feedback": {
+        "warning": "Nombres o apellidos a solas son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "manuel",
+      "score": 0,
+      "guesses": 3,
+      "guessesLog10": 0.4771212547196623,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "manuel"
+        }
+      ],
+      "feedback": {
+        "warning": "Nombres o apellidos a solas son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "garcia",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "garcia"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "rodriguez",
+      "score": 0,
+      "guesses": 3,
+      "guessesLog10": 0.4771212547196623,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 8,
+          "token": "rodriguez"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "futbol",
+      "score": 1,
+      "guesses": 4041,
+      "guessesLog10": 3.6064888504426476,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "futbol"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada comúnmente.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "madrid",
+      "score": 0,
+      "guesses": 263,
+      "guessesLog10": 2.4199557484897576,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "madrid"
+        }
+      ],
+      "feedback": {
+        "warning": "Palabras únicas son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "barcelona",
+      "score": 0,
+      "guesses": 502,
+      "guessesLog10": 2.700703717145019,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 8,
+          "token": "barcelona"
+        }
+      ],
+      "feedback": {
+        "warning": "Palabras únicas son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "hola",
+      "score": 0,
+      "guesses": 66,
+      "guessesLog10": 1.8195439355418683,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 3,
+          "token": "hola"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "gracias",
+      "score": 0,
+      "guesses": 65,
+      "guessesLog10": 1.8129133566428552,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 6,
+          "token": "gracias"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "perro",
+      "score": 0,
+      "guesses": 12,
+      "guessesLog10": 1.0791812460476247,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 4,
+          "token": "perro"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "teclado",
+      "score": 1,
+      "guesses": 14446,
+      "guessesLog10": 4.159747610524272,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 6,
+          "token": "teclado"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "enero",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 4,
+          "token": "enero"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "lunes",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 4,
+          "token": "lunes"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "rojo",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 3,
+          "token": "rojo"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "verano",
+      "score": 0,
+      "guesses": 3,
+      "guessesLog10": 0.4771212547196623,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "verano"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "primavera",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 8,
+          "token": "primavera"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "mercurio",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 7,
+          "token": "mercurio"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "aries",
+      "score": 0,
+      "guesses": 2,
+      "guessesLog10": 0.30102999566398114,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 4,
+          "token": "aries"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "conejo",
+      "score": 0,
+      "guesses": 5,
+      "guessesLog10": 0.6989700043360187,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 5,
+          "token": "conejo"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "realmadrid",
+      "score": 1,
+      "guesses": 4299,
+      "guessesLog10": 3.6333674451170066,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 9,
+          "token": "realmadrid"
+        }
+      ],
+      "feedback": {
+        "warning": "Es una contraseña usada comúnmente.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "amor",
+      "score": 0,
+      "guesses": 234,
+      "guessesLog10": 2.3692158574101425,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 3,
+          "token": "amor"
+        }
+      ],
+      "feedback": {
+        "warning": null,
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "antonio123",
+      "score": 1,
+      "guesses": 15000,
+      "guessesLog10": 4.176091259055681,
+      "sequence": [
+        {
+          "pattern": "dictionary",
+          "i": 0,
+          "j": 6,
+          "token": "antonio"
+        },
+        {
+          "pattern": "sequence",
+          "i": 7,
+          "j": 9,
+          "token": "123"
+        }
+      ],
+      "feedback": {
+        "warning": "Nombre y apellidos comunes son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes."
+        ]
+      }
+    },
+    {
+      "password": "holahola",
+      "score": 0,
+      "guesses": 133,
+      "guessesLog10": 2.123851640967086,
+      "sequence": [
+        {
+          "pattern": "repeat",
+          "i": 0,
+          "j": 7,
+          "token": "holahola"
+        }
+      ],
+      "feedback": {
+        "warning": "Patrones repetidos como \"abcabcabc\" son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evitas palabras y letras repetidas."
+        ]
+      }
+    },
+    {
+      "password": "manuelmanuel",
+      "score": 0,
+      "guesses": 7,
+      "guessesLog10": 0.8450980400142567,
+      "sequence": [
+        {
+          "pattern": "repeat",
+          "i": 0,
+          "j": 11,
+          "token": "manuelmanuel"
+        }
+      ],
+      "feedback": {
+        "warning": "Patrones repetidos como \"abcabcabc\" son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evitas palabras y letras repetidas."
+        ]
+      }
+    }
+  ],
+  "userInputs": []
+}
