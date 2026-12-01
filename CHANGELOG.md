@@ -20,6 +20,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tool (`tools/langdata`); the Portuguese and Spanish results are verified byte-for-byte against
   the zxcvbn-ts reference implementation (`LanguageParityTests`).
 
+### Changed
+
+- Feedback dictionary-name routing now mirrors zxcvbn-ts exactly: the common-password, surname
+  and user-input lists are matched by exact name and Wikipedia/first-name lists by substring, so
+  localized surname lists correctly receive no "name" warning (as upstream intends). Built-in
+  English behavior is unchanged, but a **custom** dictionary whose name merely contained
+  `passwords`, `names` or `userInputs` previously produced the corresponding warning and no longer
+  does (it still produces capitalization, reverse and l33t suggestions).
+
 ### Notes
 
 - Spanish feedback is full Spanish; its name/word lists are sourced from European Spanish (es-ES)

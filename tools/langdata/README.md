@@ -24,6 +24,12 @@ All versions are pinned in `package.json` for reproducibility:
 - `@zxcvbn-ts/language-pt-br` 4.1.2
 - `@zxcvbn-ts/language-es-es` 4.1.3
 
+> Note: the language packs are versioned independently of core and sit at major 4 while
+> `core`/`language-common` are at major 3. This skew is intentional and correct — the packs are
+> data-only (word lists + translation strings) with no runtime coupling to the core version. Do
+> not "upgrade" the packs to match core; pin them to the versions above and regenerate only
+> deliberately, since changing a pack shifts the embedded data and the oracle fixtures together.
+
 ## Run
 
 ```
