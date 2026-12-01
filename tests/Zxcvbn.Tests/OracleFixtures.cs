@@ -41,6 +41,8 @@ public static class OracleFixtures
     private static readonly OracleData Data = Load("oracle.json");
     private static readonly OracleData LargeData = Load("oracle_large.json");
     private static readonly OracleData NonAsciiData = Load("oracle_nonascii.json");
+    private static readonly OracleData PortugueseBrazilData = Load("oracle_pt_br.json");
+    private static readonly OracleData SpanishData = Load("oracle_es.json");
 
     public static IReadOnlyList<OracleCase> Main => Data.Main;
 
@@ -49,6 +51,10 @@ public static class OracleFixtures
     public static IReadOnlyList<OracleCase> Large => LargeData.Main;
 
     public static IReadOnlyList<OracleCase> NonAscii => NonAsciiData.Main;
+
+    public static IReadOnlyList<OracleCase> PortugueseBrazil => PortugueseBrazilData.Main;
+
+    public static IReadOnlyList<OracleCase> Spanish => SpanishData.Main;
 
     private static OracleData Load(string fileName)
     {

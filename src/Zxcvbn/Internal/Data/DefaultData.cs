@@ -1,53 +1,65 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 
 namespace Zxcvbn.Internal.Data;
 
-// Lazily-loaded, immutable default dictionaries and keyboard graphs, shared across all
-// analyzers. Loaded once on first use; safe for concurrent access thereafter.
+// Lazily-loaded, immutable default dictionaries (per language) and keyboard graphs, shared
+// across all analyzers. Each language's dictionary set is loaded once on first use and cached;
+// safe for concurrent access thereafter.
 internal static class DefaultData
 {
-    // The canonical zxcvbn-ts default dictionary set, in the standard insertion order:
-    // @zxcvbn-ts/language-common first, then @zxcvbn-ts/language-en (word sequences last).
-    internal static readonly string[] DefaultDictionaryNames =
+    // Language-independent lists from @zxcvbn-ts/language-common, always included for every
+    // language, in canonical order.
+    private static readonly string[] CommonDictionaryNames =
     {
         "diceware-common",
         "passwords-common",
-        "commonWords-en",
-        "firstnames-en",
-        "lastnames-en",
-        "wikipedia-en",
-        "cardinalNumbers-en",
-        "ordinalNumbers-en",
-        "daysOfWeek-en",
-        "months-en",
-        "seasons-en",
-        "timePeriods-en",
-        "rainbowColors-en",
-        "directions-en",
-        "intermediateDirections-en",
-        "sizeProgression-en",
-        "militaryAlphabet-en",
-        "planets-en",
-        "zodiacSigns-en",
-        "chineseZodiac-en",
     };
 
-    private static readonly Lazy<IReadOnlyList<RankedDictionary>> LazyDictionaries =
-        new(BuildDictionaries, isThreadSafe: true);
+    // The per-language list bases, suffixed with the language code to form the embedded resource
+    // name (for example "months" -> "months-pt-br"). The four word lists come first, then the
+    // word-sequence lists (single-sourced from Constants so routing and loading never diverge),
+    // matching the canonical @zxcvbn-ts insertion order.
+    private static readonly string[] LanguageListBases =
+        new[] { "commonWords", "firstnames", "lastnames", "wikipedia" }
+            .Concat(Constants.WordSequenceNames)
+            .ToArray();
+
+    private static readonly ConcurrentDictionary<ZxcvbnLanguage, IReadOnlyList<RankedDictionary>> DictionaryCache = new();
 
     private static readonly Lazy<IReadOnlyDictionary<string, IReadOnlyDictionary<string, string?[]>>> LazyGraphs =
         new(BuildGraphs, isThreadSafe: true);
 
-    internal static IReadOnlyList<RankedDictionary> Dictionaries => LazyDictionaries.Value;
+    // The default English dictionaries (kept for callers that do not specify a language).
+    internal static IReadOnlyList<RankedDictionary> Dictionaries => DictionariesFor(ZxcvbnLanguage.English);
 
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string?[]>> Graphs => LazyGraphs.Value;
 
-    private static IReadOnlyList<RankedDictionary> BuildDictionaries()
+    internal static IReadOnlyList<RankedDictionary> DictionariesFor(ZxcvbnLanguage language) =>
+        DictionaryCache.GetOrAdd(language, BuildDictionaries);
+
+    private static string SuffixFor(ZxcvbnLanguage language) => language switch
     {
-        var result = new List<RankedDictionary>(DefaultDictionaryNames.Length);
-        foreach (string name in DefaultDictionaryNames)
+        ZxcvbnLanguage.PortugueseBrazil => "pt-br",
+        ZxcvbnLanguage.Spanish => "es-es",
+        _ => "en",
+    };
+
+    private static IReadOnlyList<RankedDictionary> BuildDictionaries(ZxcvbnLanguage language)
+    {
+        string suffix = SuffixFor(language);
+        var names = new List<string>(CommonDictionaryNames.Length + LanguageListBases.Length);
+        names.AddRange(CommonDictionaryNames);
+        foreach (string baseName in LanguageListBases)
+        {
+            names.Add($"{baseName}-{suffix}");
+        }
+
+        var result = new List<RankedDictionary>(names.Count);
+        foreach (string name in names)
         {
             result.Add(RankedDictionary.Build(name, EmbeddedData.ReadWordList(name)));
         }

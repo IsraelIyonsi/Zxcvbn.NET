@@ -97,6 +97,34 @@ Result withoutContext = analyzer.Evaluate("Acme2024");
 Result withContext = analyzer.Evaluate("Acme2024", new[] { "Acme" });
 ```
 
+## Languages
+
+By default the feedback messages and the built-in dictionaries are English. Set
+`ZxcvbnOptions.Language` to localize both the feedback (warnings, suggestions and crack-time
+strings) and the ranked dictionaries (common words, first and last names, Wikipedia terms and the
+calendar/number word lists). The language-independent common password and diceware lists are
+always included, so leaked passwords are caught in every language.
+
+```csharp
+using Zxcvbn;
+
+var analyzer = new ZxcvbnAnalyzer(new ZxcvbnOptions
+{
+    Language = ZxcvbnLanguage.PortugueseBrazil, // or ZxcvbnLanguage.Spanish, or English (default)
+});
+
+Result result = analyzer.Evaluate("obrigado");
+// result.Feedback and result.CrackTimesDisplay are now in Portuguese, and "obrigado" is
+// recognised as a common Portuguese word rather than treated as brute force.
+```
+
+Supported values are `ZxcvbnLanguage.English` (default), `ZxcvbnLanguage.PortugueseBrazil` (pt-BR)
+and `ZxcvbnLanguage.Spanish`. Build one analyzer per language at start-up and reuse it. The
+Portuguese and Spanish data is ported from the upstream `@zxcvbn-ts` language packs and verified
+for byte-for-byte parity against the reference implementation. Spanish feedback is full Spanish;
+its name and word lists are sourced from European Spanish (es-ES) data, as there is no
+Mexico-specific (es-MX) list upstream.
+
 ## ASP.NET Core Identity integration
 
 The most common request is to gate registration on strength. Implement

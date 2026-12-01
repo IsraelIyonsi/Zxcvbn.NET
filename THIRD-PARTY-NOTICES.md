@@ -10,9 +10,12 @@ License, reproduced verbatim below as required by that license.
 ## zxcvbn-ts
 
 Source: https://github.com/zxcvbn-ts/zxcvbn
-Packages used: `@zxcvbn-ts/core`, `@zxcvbn-ts/language-common`, `@zxcvbn-ts/language-en`.
-The algorithm was ported from `@zxcvbn-ts/core`. The bundled dictionaries and keyboard graphs
-are taken from `@zxcvbn-ts/language-common` and `@zxcvbn-ts/language-en`.
+Packages used: `@zxcvbn-ts/core`, `@zxcvbn-ts/language-common`, `@zxcvbn-ts/language-en`,
+`@zxcvbn-ts/language-pt-br` (4.1.2) and `@zxcvbn-ts/language-es-es` (4.1.3).
+The algorithm was ported from `@zxcvbn-ts/core`. The bundled English dictionaries and keyboard
+graphs are taken from `@zxcvbn-ts/language-common` and `@zxcvbn-ts/language-en`; the Portuguese
+(pt-BR) and Spanish dictionaries and feedback strings are taken from `@zxcvbn-ts/language-pt-br`
+and `@zxcvbn-ts/language-es-es`. All are distributed under the same MIT License (below).
 
 ```
 Copyright (c) 2012-2016 Dan Wheeler and Dropbox, Inc.

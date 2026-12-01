@@ -31,7 +31,7 @@ internal static class TimeEstimator
         internal int Score { get; init; }
     }
 
-    internal static Estimate EstimateAttackTimes(double guesses)
+    internal static Estimate EstimateAttackTimes(double guesses, ZxcvbnTranslations t)
     {
         double online100PerHour = guesses / (100.0 / 3600.0);
         double online10PerSecond = guesses / 10.0;
@@ -49,10 +49,10 @@ internal static class TimeEstimator
             },
             Display = new CrackTimesDisplay
             {
-                OnlineThrottling100PerHour = DisplayTime(online100PerHour),
-                OnlineNoThrottling10PerSecond = DisplayTime(online10PerSecond),
-                OfflineSlowHashing1e4PerSecond = DisplayTime(offline1e4),
-                OfflineFastHashing1e10PerSecond = DisplayTime(offline1e10),
+                OnlineThrottling100PerHour = DisplayTime(online100PerHour, t),
+                OnlineNoThrottling10PerSecond = DisplayTime(online10PerSecond, t),
+                OfflineSlowHashing1e4PerSecond = DisplayTime(offline1e4, t),
+                OfflineFastHashing1e10PerSecond = DisplayTime(offline1e10, t),
             },
             Score = GuessesToScore(guesses),
         };
@@ -84,7 +84,7 @@ internal static class TimeEstimator
         return 4;
     }
 
-    private static string DisplayTime(double seconds)
+    private static string DisplayTime(double seconds, ZxcvbnTranslations t)
     {
         string displayStr = "centuries";
         double? baseValue = null;
@@ -112,10 +112,10 @@ internal static class TimeEstimator
             }
         }
 
-        return Translate(displayStr, baseValue);
+        return Translate(displayStr, baseValue, t);
     }
 
-    private static string Translate(string displayStr, double? value)
+    private static string Translate(string displayStr, double? value, ZxcvbnTranslations t)
     {
         string key = displayStr;
         if (value is not null && value != 1)
@@ -123,7 +123,7 @@ internal static class TimeEstimator
             key += "s";
         }
 
-        string template = Translations.TimeEstimation[key];
+        string template = t.TimeEstimation[key];
         if (value is null)
         {
             return template;

@@ -11,6 +11,8 @@ internal sealed class ZxcvbnConfig
 {
     internal required IReadOnlyList<RankedDictionary> Dictionaries { get; init; }
 
+    internal required ZxcvbnTranslations Translations { get; init; }
+
     internal required TrieNode TrieRoot { get; init; }
 
     internal required IReadOnlyDictionary<string, IReadOnlyDictionary<string, string?[]>> Graphs { get; init; }
