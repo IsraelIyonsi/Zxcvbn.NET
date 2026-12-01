@@ -58,6 +58,26 @@ public sealed class LanguageFeedbackTests
     }
 
     [Fact]
+    public void User_inputs_warning_is_localized()
+    {
+        Assert.Equal(
+            "Senha não deve haver nenhum dado pessoal ou relacionado.",
+            PtBr.Evaluate("acmecorp", new[] { "acmecorp" }).Feedback.Warning);
+        Assert.Equal(
+            "No debería haber datos personales o relacionados con esta página.",
+            Es.Evaluate("acmecorp", new[] { "acmecorp" }).Feedback.Warning);
+    }
+
+    [Fact]
+    public void Pluralized_crack_time_template_is_localized()
+    {
+        // "aaa" cracks in a few seconds under the unthrottled online scenario, exercising the
+        // "{base} segundos" plural template (not the ltSecond or centuries special cases).
+        Assert.Matches(@"^\d+ segundos$", PtBr.Evaluate("aaa").CrackTimesDisplay.OnlineNoThrottling10PerSecond);
+        Assert.Matches(@"^\d+ segundos$", Es.Evaluate("aaa").CrackTimesDisplay.OnlineNoThrottling10PerSecond);
+    }
+
+    [Fact]
     public void English_is_the_default_and_unchanged()
     {
         var en = new ZxcvbnAnalyzer();

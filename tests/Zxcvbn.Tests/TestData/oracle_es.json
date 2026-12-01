@@ -405,6 +405,48 @@
       }
     },
     {
+      "password": "tgbhnmju",
+      "score": 2,
+      "guesses": 14050933,
+      "guessesLog10": 7.147705162910032,
+      "sequence": [
+        {
+          "pattern": "spatial",
+          "i": 0,
+          "j": 7,
+          "token": "tgbhnmju"
+        }
+      ],
+      "feedback": {
+        "warning": "Patrones cortos son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Usa patrones de teclado más largos y cambia la dirección de escritura varias veces."
+        ]
+      }
+    },
+    {
+      "password": "13-12-1990",
+      "score": 1,
+      "guesses": 52561,
+      "guessesLog10": 4.720663619305729,
+      "sequence": [
+        {
+          "pattern": "date",
+          "i": 0,
+          "j": 9,
+          "token": "13-12-1990"
+        }
+      ],
+      "feedback": {
+        "warning": "Las fechas son fáciles de adivinar.",
+        "suggestions": [
+          "Añade más palabras que sean menos comunes.",
+          "Evita fechas que estén asociadas contigo."
+        ]
+      }
+    },
+    {
       "password": "contraseña",
       "score": 1,
       "guesses": 5652,

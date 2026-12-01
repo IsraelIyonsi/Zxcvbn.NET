@@ -51,6 +51,9 @@ const SHARED = [
   'aaa', 'aaaaaaa', 'abcabcabc', 'abcdef', '123456', '1234567890', 'qwerty', 'asdfghjkl',
   'zxcvbn', 'password', 'p@ssw0rd', 'Tr0ub4dour', 'letmein', 'monkey', '11111111',
   'qazwsxedc', 'adgjmptw', '112233', 'passw0rd', 'baseball',
+  // a spatial walk and a date, so the localized spatial (keyPattern) and date warnings are
+  // exercised by the parity oracle, not just the English one.
+  'tgbhnmju', '13-12-1990',
 ]
 const PT_BR = [
   'senha', 'senha123', 'gabriel', 'Gabriel', 'joao', 'silva', 'souza', 'futebol', 'brasil',
